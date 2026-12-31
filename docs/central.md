@@ -1,108 +1,91 @@
-# Experimentální čtecí centrála
+# Centrální dashboard v0.8.0-alpha
 
-Samostatný prototyp ze zdrojů pro **lokální zkoušky na syntetických datech**. Běžný ZIP neobsahuje binárky centrály ani odesílače. Centrála poslouchá jen na IPv4 loopbacku. Více počítačů a projektů zde zastupují samostatné předem povolené proudy. Nepublikuj službu na internet a nepoužívej produkční klíče, workspace ani databáze.
+Nejprve aktualizuj centrálu, pak klienty. Pro oba programy sestav frontend a použij Go build tag embedui. Profil 0.7 zůstává stejný. Starší klient nebo export bez Details poskytuje omezený přehled.
 
-Centrála čte vždy vlastní SQLite. Nepoužívá místní `local.token`, neotevírá databázi pracovníka, nezpracovává otázky ani nespouští žádné úlohy. Odpojení odesílače ponechá poslední přijatý stav. Pokud neběží samotná centrála, její přehled je nedostupný.
+## Co se sdílí
 
-## Sestavení a zkouška bez skutečných dat
+- Details zahrnuje i katalog linek bez běhů, názvy kroků, modely, pokusy, čas, rozpočet, historii, otevřené otázky a plán činností.
+- Results s --results vyžaduje Details. Přidává zadání, pravidla kroků, diagnostiku, oponentury, uzavřené otázky, poznámky a výsledky včetně komentářů. Text zadání a jednotlivé výsledky mají limit 64 KiB. Při překročení 512 KiB na detail běhu mohou chybět analýzy, otázky nebo nejstarší události. Zkontroluj citlivost podkladů, výstupů, cest i příloh před zapnutím. Sdílené texty mohou obsahovat neveřejné údaje.
+- Images přidává obrázky a Artifacts ostatní povolené soubory. Přenos neobsahuje celou databázi ani konfiguraci přístupových údajů.
 
-V kořeni repozitáře s Go toolchainem podle go.mod:
+## Schvalování z počítače a telefonu
 
-```powershell
-go test -count=1 ./internal/central ./cmd/agenthub-central ./cmd/agenthub-publish
-go build -o .local/agenthub-central.exe ./cmd/agenthub-central
-go build -o .local/agenthub-publish.exe ./cmd/agenthub-publish
-$dir = Join-Path $env:LOCALAPPDATA 'AgentHubCentralLab'
-& ./.local/agenthub-central.exe init --dir $dir
-& ./.local/agenthub-central.exe start --dir $dir --port 8742
-```
+1. V central.key přidej do Access vedle Users volitelnou mapu Operators ve stejném formátu. Každý účet může mít jen podmnožinu vlastních zdrojů z Users. Restartuj centrálu. Při ručním přihlášení je třeba Reader s Operator=true. Cloudflare Service Token stroje nezakládá oprávnění uživatele.
+2. Ve stejném lokálním profilu a checkoutu spusť agenthub sync keygen. Zachovej existující klíč. V exports.local.json povol Details a Decisions a přidej --details --decisions do link nebo expand. Zkontroluj ostatní oprávnění. Bez lokálního párování se žádný podpis nového zařízení nepřijme.
+3. Na HTTPS dashboardu vyber projekt a rozbal Spárovat prohlížeč pro schvalování. Vytvoř klíč. Ověř původ a veřejný klíč. V checkoutu spusť zobrazený příkaz agenthub sync pair UUID VEŘEJNÝ_KLÍČ APPROVE REJECT ANSWER. Omez akce dle potřeby. RESUBMIT lze povolit výslovně. Příkaz nahrazuje práva jen daného klíče. Výstupem je veřejný klíč stroje. Ověř jej nezávislou cestou a vlož do formuláře prohlížeče. Soukromé klíče nikam nepřenášej. Každý profil prohlížeče nebo telefon spáruj zvlášť. Vyžaduje WebCrypto Ed25519 a IndexedDB.
+4. Přezkoumej aktuální revizi, podklady a zvolenou akci. Zamítnutí vyžaduje komentář. Další krok určuje projekt. Odpověď může obnovit běh včetně volání modelů. Po druhém potvrzení čeká podpis ve frontě až pět minut platnosti. Provedení potvrzuje až stejný identifikátor ve zdrojové historii. Při chybě nebo vypršení ověř stav na zdroji. Neopakuj odeslání naslepo.
+5. Pro odvolání spusť agenthub sync unpair UUID VEŘEJNÝ_KLÍČ. Odeber oprávnění i v Operators, pokud už uživatel nemá rozhodovat. Odhlášení z Google nemaže klíče v prohlížeči. Na sdíleném zařízení nepáruj trvalý profil.
 
-Testy používají dočasné adresáře a testovací lokální HTTP servery. Pro CLI zvol nový adresář mimo Git, oddělený od AGENTHUB_HOME a dostupný jen aktuálnímu uživateli. Na Windows ověř oprávnění adresáře v ACL. Init nikdy nepřepíše existující `central.key`. Aplikace načítá nastavení při startu. Po startu je na `http://127.0.0.1:8742/` prázdné rozhraní. Vlož klíč z `Readers[0].Secret` **do pole pro čtecí klíč**. Klíče nepatří do URL, argumentů příkazové řádky, chatu, repozitáře ani logů.
+Zdroj ověřuje podpis, lokální povolení, konkrétní běh, revizi, krok, pokus a otisk podkladů. V historii je otisk podpisového klíče, centrála audituje identitu podávajícího. Prohlížeč musí důvěřovat JavaScriptu z centrály. Kompromitovaný web může při otevření zneužít i neexportovatelný klíč. Pro citlivá schválení používej nezávislý CLI postup nebo místní kontrolu. Server nemůže zadat příkaz operačního systému.
 
-## Přiřazení zdrojů a čtenářů
+Existující registraci lze rozšířit bez nového klíče. Zastav synchronizaci, zálohuj adresář publish/<stream> a exports.local.json, přidej požadovaná oprávnění do lokálního JSON a použij sync expand se stejnými argumenty jako sync link včetně všech dosavadních oprávnění, bez stdin. Cíl, generaci ani identitu nelze změnit. Po přerušení zápisu před opětovným spuštěním obnov oba soubory grant.json a cursor.json ze stejné zálohy. Spusť službu a ověř sync status.
 
-Soubor `central.key` je JSON. Příklad záměrně obsahuje nepoužitelné zástupné klíče. Init vytvoří první zdroj a prvního čtenáře s náhodnými klíči. Další nezávislou dvojici lze vygenerovat stejným příkazem v jiném soukromém adresáři a při vypnuté službě přenést příslušné záznamy do aktivní konfigurace.
+# Centrála 0.7 · provozní návod
 
-```json
-{
-  "Streams": [
-    {
-      "Stream": "6811a807-5f8c-4368-b969-e54b8298da27",
-      "Generation": 1,
-      "Computer": "Notebook",
-      "Project": "Ukázka",
-      "Secret": "<unikátní klíč zdroje>"
-    },
-    {
-      "Stream": "bb79513d-c3fc-4968-9d67-e793ef797743",
-      "Generation": 1,
-      "Computer": "Pracovna",
-      "Project": "Ukázka",
-      "Secret": "<jiný klíč zdroje>"
+Jeden lokální profil obsluhuje více projektů. Každý pracovní adresář má vlastní oprávnění k odesílání. Centrála drží v jedné SQLite poslední přijaté přehledy a přílohy všech povolených zdrojů. Při výpadku zůstane místní práce funkční. Po obnovení spojení klient odešle aktuální stav. Přenos používá odchozí HTTP(S) s periodickou kontrolou, bez otevřeného portu u pracovníka. Centrála nemá přístup do jeho souborového systému.
+
+## Spuštění
+
+Windows v samostatné soukromé složce mimo Git
+
+    agenthub-central init --dir state
+    agenthub-central start --dir state --port 8742
+
+Linux amd64 s Docker Compose v soukromém adresáři. Ověř SHA256 balíku, rozbal archiv centrály a v jeho adresáři spusť jako správce následující příkazy. Při sestavení ze zdrojů nejdřív vytvoř v kořeni repozitáře binárku pomocí `CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -trimpath -o deploy/central-linux ./cmd/agenthub-central` a přejdi do deploy.
+
+    install -d -o 10001 -g 10001 -m 700 state
+    docker compose build
+    docker compose run --rm central init --dir /state
+    docker compose up -d
+    docker compose exec -T central /central health
+
+Init se provede jen jednou. Hostitel zpřístupňuje službu na http://127.0.0.1:8742. Pro vzdálený provoz použij vlastní HTTPS doménu a reverzní proxy nebo Cloudflare Tunnel na tomto hostiteli s cílem na uvedeném loopbacku. Zakázat cache pro celou doménu, nepřepisovat Authorization, nelogovat tokeny, omezit provoz na proxy. Nezveřejňuj port 8742. U další centrály změň hostitelský port, použij jinou složku a jiné COMPOSE_PROJECT_NAME.
+
+Volitelně před Tunnel nastav Cloudflare Access s pravidlem pro uživatele a Service Auth pro stroje. Příkaz `agenthub sync access-path https://hub.example.org` určí lokální soubor. Do něj ulož JSON s poli Origin (přesná HTTPS adresa bez koncového lomítka), ClientID a ClientSecret. Přístup omez na účet pracovníka. Token Access je další vrstva, stále potřebuješ klíče centrály. Viz [Service tokens](https://developers.cloudflare.com/cloudflare-one/access-controls/service-credentials/service-tokens/).
+
+## Přístup a připojení
+
+V soukromém state/central.key je JSON. Streams obsahuje pro každý pár PC a projektu unikátní Stream (UUID), Generation (začíná 1), Computer a Project pro zobrazení a samostatný Secret. Readers obsahuje Name, vlastní Secret a Streams jako seznam povolených UUID. Pro každého čtenáře vytvoř vlastní záznam. Operator nastav true jen pro předávání podepsaných zpráv. Nové UUID generuj pomocí uuidgen, každé tajemství zvlášť pomocí openssl rand -hex 32. Po úpravě restartuj centrálu. Do webu vlož jen Secret čtenáře. Celý central.key na pracovní stanice nekopíruj.
+
+V kořeni inicializovaného projektu přidej .agenthub/exports.local.json do .gitignore. Do tohoto souboru zapiš pole podle vzoru a nahraď adresu i UUID.
+
+    [{"Origin":"https://hub.example.org","Stream":"67e09fe3-7791-4194-96fb-6dd609211e4c","Generation":1,"Details":true,"Images":true}]
+
+    agenthub sync identity
+    agenthub sync link 67e09fe3-7791-4194-96fb-6dd609211e4c 1 https://hub.example.org --details --images
+    agenthub sync status
+
+Příkazu link předej Secret zdroje na standardní vstup a ukonči vstup. Nepiš jej do argumentů ani historie. Po spuštění agenta ověř první synchronizaci v dashboardu. Bez přepínačů se sdílí metadata. Ke každému true musí odpovídat přepínač. Details sdílí i texty, Images obrázky, Artifacts ostatní přílohy, Decisions umožní podepsané odpovědi. Předem zkontroluj citlivá data. Pro další projekt opakuj postup v jeho adresáři. Bez lokálního povolení se projekt automaticky neodesílá.
+
+Limit snímku je 8 MiB a 1 000 běhů. Přednost mají čekající a aktivní běhy. Starší položky mohou z přehledu vypadnout. Na běh připadá nejvýše 128 příloh, na proud 64 MiB. Centrála nenahrazuje zálohu. Při chybě sleduj čas posledního přijetí. Zastavení exportu přes `agenthub sync disable UUID` nesmaže vzdálenou kopii. Při odvolání práv odstraň také příslušné granty Readers, vyměň Secret zdroje, zvyš Generation, restartuj centrálu a zopakuj link s novou generací.
+
+## Přímé čtení přes Cloudflare Access
+
+V central.key lze přidat objekt Access na stejnou úroveň jako Streams a Readers.
+
+    "Access": {
+      "Team": "nazev-tymu",
+      "Audience": "<64 malých hex znaků z Application Audience (AUD) Tag>",
+      "Users": {"owner@example.org": ["67e09fe3-7791-4194-96fb-6dd609211e4c"]}
     }
-  ],
-  "Readers": [
-    {
-      "Secret": "<samostatný čtecí klíč>",
-      "Streams": [
-        "6811a807-5f8c-4368-b969-e54b8298da27",
-        "bb79513d-c3fc-4968-9d67-e793ef797743"
-      ]
-    }
-  ]
-}
-```
 
-- Jeden proud reprezentuje jedinou kombinaci cílové centrály, počítače a projektu. Přiděl mu unikátní UUID a náhodný klíč o 32 bajtech zapsaný jako 64 malých hexadecimálních znaků. Při dalším projektu na stejném PC vytvoř další proud. Firemní a soukromá data patří do samostatných instancí se samostatnými adresáři a odlišnými porty.
-- Computer a Project jsou místní aliasy. Odesílatel je nemůže přejmenovat. Každý zdroj smí zapisovat jen do svého registrovaného proudu. Úplný soubor `central.key` mu neposkytuj.
-- Každý čtenář má vlastní odlišný klíč a explicitní seznam povolených proudů. Seznam nesmí obsahovat neexistující zdroj. Čtenář nemůže zapisovat. Klíč zdroje nemůže číst přehled.
+Team je první část hostname před .cloudflareaccess.com. V Users uváděj adresy malými písmeny a jen existující Stream UUID. Nový proud vyžaduje výslovné přidělení. Po změně restartuj centrálu. Při prvním nasazení nové verze aktualizuj také compose.yaml kvůli připojení kořenových certifikátů Ubuntu. Povol odchozí HTTPS na doménu týmu. Ověření používá RS256, veřejný klíč podle kid, vydavatele, AUD a čas platnosti JWT z Cf-Access-Jwt-Assertion. Samotná e-mailová hlavička nestačí.
 
-## Příjem a potvrzení
+V Access chraň celý hostname. Pro uživatele vyžaduj konkrétní adresu i Google. Pro každý počítač nastav zvláštní Service Auth s konkrétním tokenem. Zachovej vlastní oprávnění streamu. Strojový token nedává čtecí oprávnění uživatele. Ověř v prohlížeči seznam běhů bez zadání klíče, odmítnutí anonymního požadavku a nový běh přes sync. Bez Operators má Google účet pouze čtecí přístup. API s explicitním Bearer klíčem dál vyžaduje odpovídající grant. Bez Access používá web ruční přihlášení. Pro návrat odeber sekci Access a restartuj centrálu.
 
-Odesílač používá `PUT /v1/snapshot` s hlavičkou `Authorization: Bearer <klíč zdroje>` a JSON v následujícím přesném tvaru:
+## Podepsané odpovědi
 
-```json
-{
-  "Version": 1,
-  "Stream": "6811a807-5f8c-4368-b969-e54b8298da27",
-  "Generation": 1,
-  "Seq": 1,
-  "Runs": [
-    {
-      "ID": "316e6635-e852-47b6-a45d-bef6442c46f7",
-      "Status": "QUEUED",
-      "Step": "design",
-      "Attempt": 0,
-      "Updated": "2026-12-30T12:00:00Z",
-      "Pending": false,
-      "Simulation": true
-    }
-  ]
-}
-```
+Na obou strojích spusť `agenthub sync keygen`. Veřejné klíče ověř nezávislým kanálem. identity.key nesdílej. Na pracovní stanici povol Decisions a --decisions a pod datovým adresářem vytvoř publish/UUID/operators.json s minimálními právy.
 
-Rozhraní přijme celý filtrovaný stav do 1 MiB a 1 000 běhů. Všechna uvedená pole jsou povinná včetně obou příznaků. Nepřenášej názvy úloh, zadání, přílohy, cesty, prompty, otázky, odpovědi ani jiné volné texty. Status musí být známý stav. Step je ID kroku definované projektem a je viditelné na centrále. Nevkládej do něj soukromé údaje. ID běhu je v rámci jednoho snapshotu unikátní. Prázdné pole Runs odstraní předchozí běhy z aktivního náhledu.
+    [{"Public":"VEŘEJNÝ_KLÍČ_OPERÁTORA","Actions":["ANSWER","REJECT"]}]
 
-Generation i Seq začínají nejméně jedničkou. Generace musí odpovídat místní konfiguraci centrály. Vyšší Seq nahradí předchozí stav. Mezery jsou přípustné pouze proto, že každý přenos je úplný snapshot. Stejné Seq se stejnými řádky ve stejném pořadí pouze obnoví čas posledního kontaktu. Úspěšné potvrzení vždy přijde až po commitu SQLite jako HTTP 204 bez těla. Nižší Seq, jiný obsah při stejném Seq nebo odlišná generace znamenají 409. Neplatný tvar znamená 400, chybějící oprávnění 403, příliš velké tělo 413. Odesílač při chybě nic z odpovědi nevykonává.
+Na samostatném důvěryhodném počítači operátora použij CLI. CLI umožňuje nezávislou kontrolu podpisu.
 
-Pro propojení syntetického checkoutu použij odesílač s lokálním cílem `http://127.0.0.1:8742`. Cíl, Stream a Generation musí souhlasit s jednou položkou pole v `.agenthub/exports.json` obsahující výhradně Origin, Stream a Generation. Z kořene tohoto checkoutu se registruje přes `agenthub-publish link <UUID> <generace> http://127.0.0.1:8742` s klíčem zdroje na standardním vstupu. Přes `push <UUID>` se odešle jediný snapshot, přes `watch <UUID>` se doručení opakuje každých zhruba 30 sekund. Samotné zapsání cíle do Gitu k odeslání nestačí. Při testech používej samostatné AGENTHUB_HOME a lokální instanci s výhradně testovacími daty.
+    agenthub sync inspect ORIGIN UUID RUN VEŘEJNÝ_KLÍČ_STANICE
+    agenthub sync decide ORIGIN UUID RUN VEŘEJNÝ_KLÍČ_STANICE DIGEST REJECT
 
-## Čerstvost a odvolání
+Inspect čte na stdin klíč čtenáře. Ověř obsah, povolené akce a digest. Decide čte na prvním řádku klíč operátora a na dalších text odpovědi nebo důvod. Výzva se při změně běhu nebo restartu může změnit. Podpis má krátkou platnost. Ověř výsledek na pracovní stanici, doručení do fronty samo o sobě nepotvrzuje přijetí. Pokud nemáš nezávisle ověřené podklady, ponech APPROVE pouze lokálně. Pro odebrání oprávnění odstraň veřejný klíč z operators.json i účet z centrály. Agent s přístupem k soukromému klíči může jednat za jeho vlastníka.
 
-Dashboard načítá `GET /v1/streams` s čtecím klíčem každých 15 sekund v aktivní kartě. Vrací seznam výhradně povolených zdrojů a jejich běhů. Heartbeat udává čas posledního úspěšného přenosu a Changed čas poslední změny obsahu na centrále. Oba časy stanovuje server. Updated patří zdroji.
+## Záloha a obnova
 
-Z jednoho proudu se vejde nejvýše 1 000 běhů. Přednost mají otevřené otázky a aktivní běhy. Při dosažení limitu může být neúplný i počet otázek. „Schváleno v době rozhodnutí“ označuje stav zaznamenaný při schválení. Centrála neověřuje, zda se od té doby změnily podklady nebo soubory na zdrojovém počítači.
-
-| Stav | Význam |
-|---|---|
-| PENDING | V povolené generaci dosud nedorazila žádná data. |
-| FRESH | Poslední potvrzené spojení je nejvýše 90 sekund staré. Nezaručuje aktuálnost jednotlivých úloh. |
-| STALE | Spojení není potvrzené. Zobrazené údaje jsou poslední známá kopie. |
-
-Při odebrání přístupu zastav centrálu, odstraň čtenáře nebo jeho konkrétní oprávnění z `central.key` a službu znovu spusť. Změny souboru se za chodu nenačítají. Při odebrání zdroje nejprve zastav odesílač a zneplatni jeho registraci přes `disable <UUID>`. Na centrále odeber zdroj ze Streams i ze všech čtecích oprávnění. Při dalším úspěšném startu se jeho čtecí kopie logicky odstraní. Centrála v `central.db` ponechá identifikátor a číslo generace, aby obnovení staré konfigurace nemohlo znovu přijmout staré pořadí.
-
-Při změně politiky, klíčů nebo obnově ze zálohy spusť novou registraci s čerstvým klíčem. Centrála odmítne pokles generace a návrat odvolaného proudu na stejnou generaci. Vyšší generaci přijme až po výslovné změně konfigurace a restartu. Prototyp odesílače zakazuje opětovné použití adresáře původního proudu, proto je pro něj nejjednodušší vygenerovat také nové UUID a starý proud odvolat. Neobnovuj starou databázi současně se starými oprávněními. Logické odstranění dat nezaručuje vymazání souborů ze záloh ani dříve zobrazených kopií.
-
-## Omezení
-
-Prototyp neobsahuje vzdálenou správu, TLS, WSS, průběžnou replikaci jednotlivých událostí, synchronizaci příloh ani audit identity uživatelů. Ověření klíče zdroje prokazuje oprávnění k danému proudu. Stále je potřeba důvěřovat správnosti jeho dat. Testy ověřují izolaci proudů na jednom stroji. Skutečné nasazení mezi počítači, autentizace přes síť a provoz na VPS zbývají samostatně.
+Jako root spusť `sh backup.sh`. Krátce zastaví kontejner a uloží databázi i klíče do backups. Archiv obsahuje přístupové údaje. Uchovávej šifrovanou kopii mimo server. Při obnově ověř z adresáře nasazení `sha256sum -c backups/NAZEV.tgz.sha256`, zastav službu, přesuň původní state stranou, vytvoř prázdný state jako při instalaci a rozbal ověřený archiv příkazem `tar -xzf backups/NAZEV.tgz`. Zkontroluj vlastníka 10001, spusť službu, ověř health a znovu prověř oprávnění obnovená ze zálohy.

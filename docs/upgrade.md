@@ -1,3 +1,19 @@
+# Aktualizace z 0.7.x na v0.8.0-alpha ve Windows
+
+Jde o výměnu binárky. Verze 0.7.x sama nevybere novou minor řadu. Databáze má dál schéma 70 a historický název výchozího profilu zůstává 0.7. Nepřejmenovávej ho. Aktualizaci centrály proveď před aktualizací klientů.
+
+1. Zjisti aktivní EXE, parametry, spouštěč, datový adresář, config.yaml, porty, MCP a identitu. Ověř verzi a stav rozpracovaných běhů. Nespojuj nesouvisející profily.
+2. Z [vydání](https://github.com/Dosty85/AgentHub-releases/releases/tag/v0.8.0-alpha) stáhni AgentHub-v0.8.0-alpha-windows-amd64.zip a jeho .sha256. Porovnej Get-FileHash, při neshodě skonči. Rozbal mimo projekt a ověř agenthub.exe version.
+3. Po dokončení aktivní práce zastav jen tuto instanci. Zálohuj původní EXE a celý zastavený profil včetně publish, access a soukromých klíčů do zabezpečeného místa mimo Git. Zálohuj také místní exportní pravidla. Zachovej data, cestu a název EXE, argumenty, porty a proměnné prostředí. Nahraď pouze agenthub.exe. Při zámku EXE ukonči příslušný MCP proces až po ověření, že je nečinný. Neměň projektové definice, neprováděj init --starter.
+4. Spusť stejným způsobem jako předtím, ověř version, status, doctor, workflows a ověření existujících zadání. Znovu připoj MCP. Po dvou cyklech ověř sync status a porovnej běhy s centrálou. Registraci přes sync link neopakuj. Pro další aktualizace řady 0.8.x lze u desktopové instalace použít nabídku aktualizace, pro zastavený desktop příkaz update. Server spouštěný přes start nemá aktualizátor na pozadí.
+5. Změnu rozsahu sdílení a párování proveď jen na pokyn vlastníka podle [central.md](central.md). Při problémech zastav novou verzi. Vrať EXE, konfiguraci i granty jako celek ze zálohy, nevracej databázi přes novější práci. Pokud už byl odeslán nový snímek, zachovej aktuální pořadí přenosů a ověř synchronizaci před dalším spuštěním práce.
+
+# Přechod z 0.6 na 0.7.0-alpha
+
+Dokonči rozpracované běhy, zastav agenta a zazálohuj profil nástrojem 0.6. Ponech staré EXE i profil pro návrat. Nainstaluj kandidáta do nové složky s prázdným data. Zkontroluj AGENTHUB_HOME a porty. Databáze má schéma 70 a záloha 060 do ní nepatří. Historie zůstává u starého profilu.
+
+Projektové definice zachovej, ověř je podle SETUP.md a znovu povol potřebné skripty. Přesměruj MCP. Pro synchronizaci založ novou centrálu, nové klíče a exports.local.json podle central.md. Do Gitu patří pouze vzor bez místních oprávnění. Při návratu nejprve zastav 0.7, aby dvě instalace nezpracovaly stejnou práci.
+
 # Přechod z 0.1–0.5 na 0.6.0-alpha
 
 Tento postup je zadání pro AI v cílovém projektu. Do vydání 1.0 mohou vznikat nekompatibilní změny. Úprava je jednorázová a patří do projektu. Do AgentHubu nepřidávej kompatibilní adaptéry.

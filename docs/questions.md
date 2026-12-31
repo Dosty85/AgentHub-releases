@@ -5,7 +5,7 @@
 Nainstaluj vydání podle [SETUP.md](SETUP.md). Spouštěj jen jednu službu pro daný profil. Při aktualizaci nejprve nech doběhnout aktivní práci a vytvoř [zálohu](backup.md). Předchozí proces nepřerušuj kvůli instalaci druhé verze.
 
 ```powershell
-$hub = Join-Path $env:LOCALAPPDATA 'Programs/AgentHub/0.6/agenthub.exe'
+$hub = Join-Path $env:LOCALAPPDATA 'Programs/AgentHub/0.7/agenthub.exe'
 # Jen když ještě neběží služba
 Start-Process -FilePath $hub -ArgumentList 'start','--notify' -WindowStyle Hidden
 ```
