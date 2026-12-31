@@ -1,0 +1,1 @@
+{"type":"object","required":["verdict","answer"],"properties":{"verdict":{"const":"PASS"},"answer":{"type":"string"}},"additionalProperties":false}

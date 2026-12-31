@@ -1,0 +1,5 @@
+execution: {mode: user}
+providers: {anthropic: true, openai: true}
+profiles:
+  design: {runtime: claude, model: opus, effort: high}
+  review: {runtime: codex, model: gpt-6.3-astra, effort: high}

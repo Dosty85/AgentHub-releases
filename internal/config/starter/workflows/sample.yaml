@@ -1,0 +1,1 @@
+{version: 2, id: sample, start: design, steps: [{id: design, name: Draft, type: agent, profile: design, role: agents/sample.md, output: schemas/result.json, on: {PASS: done}}]}

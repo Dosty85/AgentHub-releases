@@ -1,0 +1,52 @@
+# Přechod z 0.1–0.5 na 0.6.0-alpha
+
+Tento postup je zadání pro AI v cílovém projektu. Do vydání 1.0 mohou vznikat nekompatibilní změny. Úprava je jednorázová a patří do projektu. Do AgentHubu nepřidávej kompatibilní adaptéry.
+
+**Výsledek** je čistý profil, původní ID projektu, funkční linky verze 2 a nový ověřovací běh. Historie, rozpracované pokusy, oprávnění a schválení zůstávají ve starém profilu. Nepřenášej je ani neupravuj SQLite ručně.
+
+## 1. Zjisti výchozí stav
+
+- Zkontroluj instrukce repozitáře, Git status, verzi a absolutní cestu obou EXE, data_dir, porty, MCP konfigurace a proměnné prostředí. Zdokumentuj aktivní úlohy, otázky a externí soubory.
+- Původní službou dokonči nebo bezpečně odlož práci a vytvoř zálohu. Zachovej původní binárku, konfiguraci a externí výstupy. Rozpracované zásahy uživatele nepřepisuj. Převod připrav v samostatném commitu.
+- Nainstaluj novou verzi do jiné složky. Použij nový datový adresář, případně jiný volný port. Po dobu zkoušky nespouštěj nad týmž projektem dvě aktivní fronty. Při souběhu nevytvářej druhou registraci automatického startu. Staré nastavení AGENTHUB_HOME může přesměrovat službu i CLI do nežádoucího profilu.
+- Pro každý úkol vypiš pořadí kroků, vstupy, výstupy, pravidla průchodu, návraty a rozhodnutí člověka. Včetně toho, co dříve zajišťoval program bez konfigurace. Pokud je projekt už celý ve v2 bez handoff, ponech jeho definice a ověř je.
+
+## 2. Přepiš soubory v .agenthub
+
+| Dosavadní způsob | Nová podoba |
+|---|---|
+| project.yaml, config.yaml, config.local.yaml | Zachovej id, název a používané profily. Lokální přepisy zůstanou mimo Git. Použij execution.mode user. |
+| board.yaml nebo seznam kroků ve v1 | Pro každou aktivní linku vytvoř workflows/<id>.yaml. Urči version 2, id, name, start a pole steps. Sloupce a pořadí určuje tento soubor. |
+| roles/*.md a společná pravidla | Vytvoř agents/*.md. Do každé role zahrň potřebná pravidla. AgentHub automaticky nepřipojuje rules.md. |
+| Implicitní návrh a oponentura | Použij agent, review nebo consensus. Definuj profile, případně opponent, role, output a on. U oddělených kroků použij needs pro vstup předchozího výsledku. |
+| Pevný build, handoff, externí testování | Každou spustitelnou činnost zabal do projektového kroku script. Kód a pomocné soubory dej do [balíčku](universal.md). Pro výhradní přístup určuj resource. |
+| Externí soubory a obrázky v průběhu | Uveď artifacts u příslušného skriptu. Do pracovního adresáře zapiš soubory a na stdout události AGENTHUB a závěrečný JSON. Další krok čte inputs/<step>/<file>. |
+| Konečný komentář nebo speciální schválení | Vytvoř explicitní human krok s needs, akcemi a návratovou větví. ASK je upřesnění v kroku agent. Souhlas je samostatné rozhodnutí uživatele. |
+| Zadání | Zachovej Markdown a doplň YAML hlavičku s title a workflow. ID musí odpovídat názvu souboru i id definice. |
+
+Každý strojový výsledek má schéma v schemas/ a explicitní verdict. PASS vyžaduje doložený výsledek. Chybějící měření neoznačuj za úspěch. Definuj FAIL nebo zastavení k zásahu, pro každý návrat maxReturns. Odstraň nahrazené soubory a odkazy až po kontrole, že je nepoužívá jiný nástroj. Uprav projektové AGENTS.md a odkazy dalších klientů.
+
+## 3. Převeď externí integrace
+
+Zdroje a měřidla přenes do projektu. Nástroje pro tvorbu výstupů, ověření a vizuální kontrolu odděl do samostatných kroků. Při chybě oprav příslušný krok. Pro činnosti sdílející editor nastav shodný resource. Ověř identitu dokumentu před změnou a nic automaticky nepublikuj. Lokální cesty nevkládej do Gitu.
+
+## 4. Ověř převod
+
+Používej novou binárku a její profil. Z kořene cílového projektu spusť
+
+```powershell
+agenthub version
+agenthub init
+agenthub doctor
+agenthub workflows
+Get-ChildItem .agenthub/tasks -Filter *.md -File | ForEach-Object {
+    agenthub validate $_.FullName
+    if ($LASTEXITCODE) { throw $_.Name }
+}
+```
+
+Zkontroluj, že katalog hlásí všechny zamýšlené linky bez invalidních definic. Prověř kód včetně pomocných souborů a lokálních cest. Teprve poté použij `agenthub allow-script <id> <sha256-z-validate>`. Ověř nový neplacený běh, skutečné přílohy a pozastavení na člověku. Pro placené podání potřebuješ souhlas. Schválení neprováděj za uživatele.
+
+Přesměruj klienty MCP na nový profil, ověř list_questions a get_run. Zkontroluj případnou centrálu a přístup k náhledům. Nově je vidět i projektové ID kroku. Nakonec uživateli vypiš změněné soubory, výsledek validace, ID běhu a neověřené kroky.
+
+**Návrat** vyžaduje zastavit novou službu, vrátit projektové soubory před převod a použít původní EXE, původní profil a odpovídající konfiguraci klientů. Před opakováním akcí ověř, co už provedly externí nástroje.

@@ -1,0 +1,23 @@
+id: document-review
+name: Oponentura dokumentu
+version: 2
+start: discuss
+limits:
+  maxAgentCalls: 4
+  maxDurationMinutes: 45
+  maxOutputBytes: 65536
+steps:
+  - id: discuss
+    name: Návrh a oponentura
+    type: review
+    profile: review
+    opponent: design
+    role: agents/debate.md
+    output: schemas/debate.json
+    timeout: 30m
+    on: {PASS: verify}
+  - id: verify
+    name: Ověřit a převzít návrh
+    type: human
+    needs: [discuss]
+    on: {APPROVE: done, REJECT: cancelled}

@@ -1,0 +1,23 @@
+id: check-document
+name: Kontrola dokumentu
+version: 2
+start: inspect
+steps:
+  - id: inspect
+    name: Změřit rozsah
+    type: script
+    script: check-document
+    artifacts: [report.txt]
+    timeout: 30s
+    output: schemas/report.schema.json
+    on: {PASS: accept, FAIL: repair}
+  - id: repair
+    name: Zkontrolovat chybějící podklady
+    type: human
+    on: {RESUBMIT: inspect, CANCEL: cancelled}
+    maxReturns: 2
+  - id: accept
+    name: Převzít report
+    needs: [inspect]
+    type: human
+    on: {APPROVE: done, REJECT: cancelled}

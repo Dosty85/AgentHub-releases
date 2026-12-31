@@ -1,0 +1,9 @@
+{
+  "type": "object",
+  "required": ["verdict", "words"],
+  "properties": {
+    "verdict": {"enum": ["PASS", "FAIL"]},
+    "words": {"type": "integer", "minimum": 0}
+  },
+  "additionalProperties": false
+}
