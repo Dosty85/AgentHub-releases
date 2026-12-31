@@ -71,7 +71,7 @@ Jeden plán na pokus, nejvýše 500 položek a 2 048 zpráv. Celý proud do 2 Mi
 ## Limity
 
 - maxAgentCalls je počet rezervovaných volání za celý běh. Vynechání znamená bez společného stropu, nula blokuje modely. Agent rezervuje jedno volání, review čtyři a consensus šest v SQLite před startem. Při chybě se rezervace nevrací a restart ji nevynuluje. Počet rezervací nelze zaměňovat za skutečně fakturovanou spotřebu.
-- maxDurationMinutes počítá čas od podání včetně čekání. Kontroluje se při převzetí práce a omezuje čas spuštěného kroku. Lidské rozhodnutí samo neexpiruje. timeout omezuje jeden automatický krok, výchozí hodnoty jsou 1 min pro skript a 6 min na jedno plánované volání AI, u debaty dohromady.
+- maxDurationMinutes počítá čas od podání včetně čekání. U řetězce se limit každé linky počítá až od jejího prvního převzetí. Kontroluje se při převzetí práce a omezuje čas spuštěného kroku. Lidské rozhodnutí samo neexpiruje. timeout omezuje jeden automatický krok, výchozí hodnoty jsou 1 min pro skript a 6 min na jedno plánované volání AI, u debaty dohromady.
 - maxOutputBytes omezuje přijatý výsledek JSON do 64 KiB. Nejde o předem vynucený tokenový nebo finanční limit. Nepodporovaná nastavení maxTokens a maxCostUsd validátor odmítne. Neznámá cena není nula.
 - Při nedostatečném rozpočtu zůstane běh ve WAITING_FOR_DECISION. Člověk jej může zrušit a připravit nové zadání. Tiché navýšení limitu ani záměna poskytovatele nejsou dovoleny.
 

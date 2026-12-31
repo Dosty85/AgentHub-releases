@@ -1,5 +1,31 @@
 # Automatizace úkolů
 
+## Jeden úkol přes více linek od v0.9.0-alpha
+
+Připrav v projektu 2 až 16 zadání. Každé ověř samostatně přes `agenthub validate cesta.md`, zkontroluj skripty a jejich oprávnění. Před placeným během si vyžádej souhlas s celým plánem.
+
+```sh
+agenthub chain .agenthub/tasks/build.md export .agenthub/tasks/verify.md verify .agenthub/tasks/docs.md
+```
+
+Mezi soubory napiš ID kroku předchozí linky, který vytváří výstup. V příkladu druhá linka přebírá výstup kroku `export` a třetí výstup kroku `verify`. Výstup nesmí být lidské rozhodnutí. Použij jeden checkout, bez simulace, opakování a vlastního `after`. Fronta uloží celý řetězec v jedné transakci. Opakování identického požadavku vrací stejné běhy. Pro novou práci změň zadání.
+
+Časový limit každé linky řetězce běží od prvního převzetí ke zpracování. Zrušení linky zruší i čekající pokračování řetězce.
+
+Další linka čeká na DONE předchozí linky. Její první krok musí být skript nebo skupina paralelních skriptů. Dostane produkt s verdiktem PASS z aktuální revize. Chybějící produkt zastaví předání. Vstupní schéma musí povolit `inputs.handoff`. Příklad pro Python při čtení JSON ze standardního vstupu
+
+```python
+import json, sys
+product = json.load(sys.stdin)["inputs"]["handoff"]
+result = product["value"]
+```
+
+Produkt obsahuje i `revision`, `attempt` a případně `files`. Soubory po kontrole otisku najdeš v `inputs/handoff/<Name>`. Zdokumentuj formát výsledku v projektu. Předání platí pro první krok, dál používej běžné `needs`. Paralelismus uvnitř kroku podporuje 2 až 8 nezávislých skriptů. Linky řetězce běží postupně.
+
+V MCP zavolej pro každé zadání `validate_task`. Po souhlasu použij `submit_chain` (vyžaduje `--allow-submit`). Zadej například `{"tasks":[{"task":"build.md","digest":"…"},{"task":"verify.md","digest":"…"}],"outputs":["export"]}` se skutečnými cestami a otisky. Při změně vstupů obnov validaci i souhlas.
+
+Dashboard seskupuje jen explicitní řetězce. Stejný název ani samotná závislost `after` nespojí samostatná zadání.
+
 ## Závislosti a plánování
 
 Volitelná pole v YAML hlavičce Markdown úkolu

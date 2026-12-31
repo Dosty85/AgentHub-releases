@@ -1,3 +1,11 @@
+# Přechod z 0.8.1 na v0.9.0-alpha
+
+1. Nech doběhnout práci, zastav služby a zálohuj binárky, konfiguraci a celé datové adresáře včetně SQLite na centrále i klientech. Ponech stávající profil a schéma 70.
+2. Aktualizuj nejdřív centrálu, pak klienty a restartuj klienty MCP. Starší centrála nemusí přijmout nový formát řetězců.
+3. V projektu spusť `doctor` a `validate` pro používaná zadání. Samostatné linky ponech beze změny. Pro nový řetězec uprav vstup prvního kroku každého příjemce podle [návodu](automation.md). Historii neslučuj podle názvu.
+4. Vyzkoušej dvě neplacené linky. Ověř převzetí výsledku a na obou dashboardech jeden úkol se dvěma kartami. Na centrále zkontroluj povolený rozsah sdílení.
+5. Pro návrat zastav služby a obnov odpovídající binárky, data i konfiguraci ze záloh. Vrať změny projektu pro řetězení. Pozdější běhy v záloze nebudou.
+
 # Aktualizace z 0.7.x na v0.8.1-alpha ve Windows
 
 Jde o výměnu binárky. Desktop 0.7.1 přejde přes 0.7.2 automaticky. Desktop 0.8.0 vybere 0.8.1 přímo. Pro start, manual nebo vypnuté aktualizace použij ruční postup. Databáze má dál schéma 70 a historický název výchozího profilu zůstává 0.7. Nepřejmenovávej ho. Aktualizaci centrály proveď před aktualizací klientů.

@@ -1,4 +1,6 @@
-# Centrální dashboard v0.8.1-alpha
+# Centrální dashboard v0.9.0-alpha
+
+Přehled Úkoly seskupuje běhy podle pracovního prostoru a ID řetězce. Pro plný detail zapni Details a zkontroluj povolené kategorie dat. Nový pohled respektuje omezení exportu. Přenos dál používá číslované snímky přes HTTP(S).
 
 Nejprve aktualizuj centrálu, pak klienty. Pro oba programy sestav frontend a použij Go build tag embedui. Profil 0.7 zůstává stejný. Starší klient nebo export bez Details poskytuje omezený přehled.
 

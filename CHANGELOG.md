@@ -1,3 +1,9 @@
+## v0.9.0-alpha
+
+- Společný přehled úkolů lokálně i na centrále, průběh paralelních skriptů, zvýraznění čekání a samostatné karty linek se společnou historií.
+- CLI `chain` a MCP `submit_chain` pro atomické zařazení více linek a předání výsledku včetně souborů.
+- [Postup aktualizace](docs/upgrade.md) a [příklady](docs/automation.md).
+
 ## v0.8.1-alpha a přechodová v0.7.2-alpha
 
 Desktop přijímá podepsané aktualizace napříč řadami od 0.7 do 1.0 (bez 1.0). Konzolový start se aktualizuje ručně.
