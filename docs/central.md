@@ -1,4 +1,4 @@
-# Centrální dashboard v0.8.0-alpha
+# Centrální dashboard v0.8.1-alpha
 
 Nejprve aktualizuj centrálu, pak klienty. Pro oba programy sestav frontend a použij Go build tag embedui. Profil 0.7 zůstává stejný. Starší klient nebo export bez Details poskytuje omezený přehled.
 

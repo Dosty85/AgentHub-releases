@@ -1,3 +1,8 @@
+## v0.8.1-alpha a přechodová v0.7.2-alpha
+
+Desktop přijímá podepsané aktualizace napříč řadami od 0.7 do 1.0 (bez 1.0). Konzolový start se aktualizuje ručně.
+Dashboard podporuje Zpět a Vpřed, historii časů a archiv v prohlížeči. Archiv skryje aktuální stav běhu, při změně se běh znovu ukáže. Na lince je posledních pět ukončených běhů. Číslo u názvu je pořadí stejnojmenných běhů v dostupné historii linky.
+
 # Changelog
 
 ## v0.8.0-alpha

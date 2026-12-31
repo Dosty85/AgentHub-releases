@@ -1,9 +1,9 @@
-# Aktualizace z 0.7.x na v0.8.0-alpha ve Windows
+# Aktualizace z 0.7.x na v0.8.1-alpha ve Windows
 
-Jde o výměnu binárky. Verze 0.7.x sama nevybere novou minor řadu. Databáze má dál schéma 70 a historický název výchozího profilu zůstává 0.7. Nepřejmenovávej ho. Aktualizaci centrály proveď před aktualizací klientů.
+Jde o výměnu binárky. Desktop 0.7.1 přejde přes 0.7.2 automaticky. Desktop 0.8.0 vybere 0.8.1 přímo. Pro start, manual nebo vypnuté aktualizace použij ruční postup. Databáze má dál schéma 70 a historický název výchozího profilu zůstává 0.7. Nepřejmenovávej ho. Aktualizaci centrály proveď před aktualizací klientů.
 
 1. Zjisti aktivní EXE, parametry, spouštěč, datový adresář, config.yaml, porty, MCP a identitu. Ověř verzi a stav rozpracovaných běhů. Nespojuj nesouvisející profily.
-2. Z [vydání](https://github.com/Dosty85/AgentHub-releases/releases/tag/v0.8.0-alpha) stáhni AgentHub-v0.8.0-alpha-windows-amd64.zip a jeho .sha256. Porovnej Get-FileHash, při neshodě skonči. Rozbal mimo projekt a ověř agenthub.exe version.
+2. Z [vydání](https://github.com/Dosty85/AgentHub-releases/releases/tag/v0.8.1-alpha) stáhni AgentHub-v0.8.1-alpha-windows-amd64.zip a jeho .sha256. Porovnej Get-FileHash, při neshodě skonči. Rozbal mimo projekt a ověř agenthub.exe version.
 3. Po dokončení aktivní práce zastav jen tuto instanci. Zálohuj původní EXE a celý zastavený profil včetně publish, access a soukromých klíčů do zabezpečeného místa mimo Git. Zálohuj také místní exportní pravidla. Zachovej data, cestu a název EXE, argumenty, porty a proměnné prostředí. Nahraď pouze agenthub.exe. Při zámku EXE ukonči příslušný MCP proces až po ověření, že je nečinný. Neměň projektové definice, neprováděj init --starter.
 4. Spusť stejným způsobem jako předtím, ověř version, status, doctor, workflows a ověření existujících zadání. Znovu připoj MCP. Po dvou cyklech ověř sync status a porovnej běhy s centrálou. Registraci přes sync link neopakuj. Pro další aktualizace řady 0.8.x lze u desktopové instalace použít nabídku aktualizace, pro zastavený desktop příkaz update. Server spouštěný přes start nemá aktualizátor na pozadí.
 5. Změnu rozsahu sdílení a párování proveď jen na pokyn vlastníka podle [central.md](central.md). Při problémech zastav novou verzi. Vrať EXE, konfiguraci i granty jako celek ze zálohy, nevracej databázi přes novější práci. Pokud už byl odeslán nový snímek, zachovej aktuální pořadí přenosů a ověř synchronizaci před dalším spuštěním práce.
