@@ -1,8 +1,10 @@
-# Centrální dashboard v0.11.1-alpha
+# Centrální dashboard v0.11.2-alpha
 
 Přehled Úkoly seskupuje běhy podle pracovního prostoru a ID řetězce. Pro plný detail zapni Details a zkontroluj povolené kategorie dat. Nový pohled respektuje omezení exportu. Přenos dál používá číslované snímky přes HTTP(S).
 
 Nejprve aktualizuj centrálu, pak klienty. Pro oba programy sestav frontend a použij Go build tag embedui. Profil 0.7 zůstává stejný. Starší klient nebo export bez Details poskytuje omezený přehled.
+
+> Od v0.11.2 může operátor párovat přes Access. Zkontroluj dříve přidělená práva. Prohlížeči přiděluj práva jen tehdy, když důvěřuješ serveru dodávajícímu web. U zprávy bez potvrzení zkontroluj historii na zdroji, než akci zopakuješ.
 
 ## Co se sdílí
 
@@ -65,7 +67,7 @@ V kořeni inicializovaného projektu přidej .agenthub/exports.local.json do .gi
 
 Příkazu link předej Secret zdroje na standardní vstup a ukonči vstup. Nepiš jej do argumentů ani historie. Po spuštění agenta ověř první synchronizaci v dashboardu. Bez přepínačů se sdílí metadata. Ke každému true musí odpovídat přepínač. Details sdílí i texty, Images obrázky, Artifacts ostatní přílohy, Decisions umožní podepsané odpovědi. Předem zkontroluj citlivá data. Pro další projekt opakuj postup v jeho adresáři. Bez lokálního povolení se projekt automaticky neodesílá.
 
-Limit snímku je 8 MiB a 1 000 běhů. Přednost mají čekající a aktivní běhy. Starší položky mohou z přehledu vypadnout. Na běh připadá nejvýše 128 příloh, na proud 64 MiB. Centrála nenahrazuje zálohu. Při chybě sleduj čas posledního přijetí. Zastavení exportu přes `agenthub sync disable UUID` nesmaže vzdálenou kopii. Při odvolání práv odstraň také příslušné granty Readers, vyměň Secret zdroje, zvyš Generation, restartuj centrálu a zopakuj link s novou generací.
+Limit snímku je 8 MiB a 1 000 běhů. Přednost mají čekající a aktivní běhy. Starší položky mohou z přehledu vypadnout. Na běh připadá nejvýše 128 příloh, na proud 64 MiB. Centrála nenahrazuje zálohu. Při chybě sleduj čas posledního přijetí. Zastavení exportu přes `agenthub sync disable UUID` nesmaže vzdálenou kopii. Při odvolání zkontroluj přístupy v Readers, Access.Users, Access.Operators a místní oprávnění prohlížečů. Pro výměnu klíče a obnovu registrace použij [sync rotate](rotation.md).
 
 ## Přímé čtení přes Cloudflare Access
 

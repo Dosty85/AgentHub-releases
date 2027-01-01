@@ -1,3 +1,12 @@
+# Přechod z 0.11.0 nebo 0.11.1 na v0.11.2-alpha
+
+Oprava párování přes Cloudflare Access, výslovný výběr práv, potvrzení doručení a rotace registrace.
+
+1. Pozastav vzdálené schvalování, ověř vyřízení zpráv na zdroji a zálohuj zastavené služby včetně konfigurací a dat.
+2. Aktualizuj nejdřív centrálu a hned poté všechny klienty. Protokol potvrzení se změnil. Při různých verzích nerozhoduj na dálku.
+3. Otevři novou kartu, ověř verze, spojení a zkušební žádost. Práva existujících prohlížečů zkontroluj ručně. Stav doručení lze dohledat po dobu 24 hodin. Chybějící potvrzení ověř v historii zdroje.
+4. Při problému zastav služby a obnov společnou zálohu se stejnými verzemi před vznikem nové práce. Po rotaci neobnovuj odvolané klíče, pokračuj podle docs/rotation.md.
+
 # Přechod z 0.11.0 na v0.11.1-alpha
 
 Lokální dashboard zobrazuje příchozí žádosti nahoře a nabídka u hodin otevře přímo správu párování. Žádost lze v detailu zamítnout nebo po ověření kódu povolit. Oprávnění pro párování je oddělené od schvalování úkolů.
