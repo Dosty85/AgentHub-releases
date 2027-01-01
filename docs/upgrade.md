@@ -1,3 +1,7 @@
+# Přechod z 0.10.0 na v0.10.1-alpha
+
+Schéma 70, profil, registrace, schválení skriptů a rozsah exportu se nemění. Nejdříve vyměň centrálu. Ve Windows použij podepsanou aktualizaci. Na Linuxu nebo macOS viz [instalace CLI](unix.md). Před výměnou zazálohuj profil, po ní ověř version, doctor pro konkrétní zadání a validate. Při chybě vrať předchozí binárku a původní konfiguraci. Neopakuj už provedené externí operace.
+
 # Přechod z 0.9.0 na v0.10.0-alpha
 
 Nejprve aktualizuj centrálu. Před výměnou klienta ověř, že neběží práce. Zachovej stávající profil, klíče, workspace a databázi schématu 70. Automatická aktualizace používá původní podpis. Při ručním přechodu zastav klienta včetně MCP, zazálohuj profil, ověř SHA-256 balíčku a vyměň binárku. Při zamčeném EXE zavři staré klienty MCP a opakuj aktualizaci. Ověř version, doctor, validate, připojení a detail úkolu.

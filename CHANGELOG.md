@@ -1,3 +1,9 @@
+## v0.10.1-alpha
+
+- CLI pro Linux a macOS, kontrola soukromých oprávnění profilu, řízené zastavení služby a výběr python3 na Unixu.
+- `doctor <task.md>` ověří nástroje konkrétní linky bez podání. Skriptové linky před podáním ověří spuštění Pythonu.
+- Testy v prohlížeči jsou součástí vydávacího skriptu.
+
 ## v0.10.0-alpha
 
 - Volitelný souběh nezávislých skriptových kroků několika linek ve stejném checkoutu. Závislosti a výlučné prostředky mají přednost.

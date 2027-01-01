@@ -7,7 +7,7 @@ Projekt verzujte v jeho vlastním Git repozitáři. Jedno výchozí EXE obslouž
 - `.agenthub/workflows/<id>.yaml` určuje kroky, typy, vstupy `needs`, přechody `on`, případné limity a výstupy. Identifikátor `build` nemá ve v2 zvláštní význam.
 - `.agenthub/tasks/*.md` obsahuje zadání s hlavičkou `title` a `workflow`. Role agentů, JSON schémata a skripty verzujte společně s linkou.
 - Pro výpočet použijte `type: script`. Pro posouzení člověkem použijte `human`. Příklady najdete v [ukázkové lince](../internal/config/starter/workflows/check-document.yaml). Pro první jednoduchý test bez externích nástrojů kromě Pythonu použijte `agenthub init --starter` v prázdném projektu a zkontrolujte vytvořené soubory.
-- Volitelné `resource: local-editor` omezuje souběh kroků se stejnou hodnotou napříč projekty jednoho plánovače. Jiná instance AgentHubu tento zámek nesdílí. Nadále běží nejvýš jedna úloha na checkout.
+- Volitelné `resource: local-editor` omezuje souběh kroků se stejnou hodnotou napříč projekty jednoho plánovače. Jiná instance AgentHubu tento zámek nesdílí. Výchozí je jedna úloha na checkout. Výjimku pro nezávislé skripty popisuje [souběh linek](automation.md).
 - Lokální nastavení, přihlašovací údaje, workspace ID, databázi ani oprávnění nepřenášejte přes Git.
 
 ## Rozhraní skriptu

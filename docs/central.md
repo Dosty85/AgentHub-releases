@@ -1,4 +1,4 @@
-# Centrální dashboard v0.10.0-alpha
+# Centrální dashboard v0.10.1-alpha
 
 Přehled Úkoly seskupuje běhy podle pracovního prostoru a ID řetězce. Pro plný detail zapni Details a zkontroluj povolené kategorie dat. Nový pohled respektuje omezení exportu. Přenos dál používá číslované snímky přes HTTP(S).
 
