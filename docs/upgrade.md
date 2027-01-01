@@ -1,3 +1,9 @@
+# Přechod z 0.10.2 na v0.11.0-alpha
+
+Párování lze zahájit z centrály i z nabídky Párování a schvalování na počítači. Obě strany musí potvrdit shodný kód do pěti minut. Viz docs/central.md. Šipky v přehledu mají proměnlivou šířku, dokončené a budoucí paralelní kroky zobrazují pouze názvy.
+
+Nejprve aktualizuj centrálu, pak klienta a obnov obě stránky. Ponech profil, klíče a projektové procesy. Ověř /healthz (204), synchronizaci a při novém párování zkontroluj vybraná práva. Při návratu zastav služby a vrať binárky 0.10.2. Návrat verze neruší udělená práva, použij sync unpair.
+
 # Přechod z 0.10.1 na v0.10.2-alpha
 
 Centrála dovoluje čtení SQLite při záloze za běhu. Druhé spuštění hlídá agenthub.lock ve složce state. Postup instalace volitelného časovače je v docs/central.md. Před výměnou zazálohuj state, po restartu ověř /healthz (204) a první zálohu. Pro návrat vypni časovač, zastav službu a vrať minulou binárku. Formát dat, klíče a projektové procesy se nemění.

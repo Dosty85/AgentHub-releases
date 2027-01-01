@@ -1,6 +1,6 @@
 # Linux a macOS · AgentHub CLI
 
-Ve [vydání v0.10.2-alpha](https://github.com/Dosty85/AgentHub-releases/releases/tag/v0.10.2-alpha) vyber klienta `AgentHub-v0.10.2-alpha-OS-ARCH.tar.gz` a stejnojmenný soubor s příponou .sha256. Pro Linux je OS linux, pro macOS darwin. Pro x86_64 použij amd64 a pro aarch64 nebo Apple Silicon arm64. Archiv začínající AgentHub-central je server.
+Ve [vydání v0.11.0-alpha](https://github.com/Dosty85/AgentHub-releases/releases/tag/v0.11.0-alpha) vyber klienta `AgentHub-v0.11.0-alpha-OS-ARCH.tar.gz` a stejnojmenný soubor s příponou .sha256. Pro Linux je OS linux, pro macOS darwin. Pro x86_64 použij amd64 a pro aarch64 nebo Apple Silicon arm64. Archiv začínající AgentHub-central je server.
 
 Linux amd64 byl vyzkoušen v Ubuntu pod WSL. Linux arm64 a obě varianty macOS jsou experimentální sestavení bez ověření na cílovém hardwaru. macOS balíčky nejsou notarizované. Pokud je správa zařízení nepovolí, neobcházej její ochranu.
 

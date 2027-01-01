@@ -1,4 +1,4 @@
-# Centrální dashboard v0.10.2-alpha
+# Centrální dashboard v0.11.0-alpha
 
 Přehled Úkoly seskupuje běhy podle pracovního prostoru a ID řetězce. Pro plný detail zapni Details a zkontroluj povolené kategorie dat. Nový pohled respektuje omezení exportu. Přenos dál používá číslované snímky přes HTTP(S).
 
@@ -14,7 +14,11 @@ Nejprve aktualizuj centrálu, pak klienty. Pro oba programy sestav frontend a po
 
 1. V central.key přidej do Access vedle Users volitelnou mapu Operators ve stejném formátu. Každý účet může mít jen podmnožinu vlastních zdrojů z Users. Restartuj centrálu. Při ručním přihlášení je třeba Reader s Operator=true. Cloudflare Service Token stroje nezakládá oprávnění uživatele.
 2. Ve stejném lokálním profilu a checkoutu spusť agenthub sync keygen. Zachovej existující klíč. V exports.local.json povol Details a Decisions a přidej --details --decisions do link nebo expand. Zkontroluj ostatní oprávnění. Bez lokálního párování se žádný podpis nového zařízení nepřijme.
-3. Na HTTPS dashboardu vyber projekt a rozbal Spárovat prohlížeč pro schvalování. Vytvoř klíč. Ověř původ a veřejný klíč. V checkoutu spusť zobrazený příkaz agenthub sync pair UUID VEŘEJNÝ_KLÍČ APPROVE REJECT ANSWER. Omez akce dle potřeby. RESUBMIT lze povolit výslovně. Příkaz nahrazuje práva jen daného klíče. Výstupem je veřejný klíč stroje. Ověř jej nezávislou cestou a vlož do formuláře prohlížeče. Soukromé klíče nikam nepřenášej. Každý profil prohlížeče nebo telefon spáruj zvlášť. Vyžaduje WebCrypto Ed25519 a IndexedDB.
+3. Na počítači otevři z nabídky AgentHubu „Párování a schvalování“ nebo použij `agenthub dashboard --decide`. V cílovém prohlížeči se přihlas k centrále jako operátor. Začni buď lokálně tlačítkem „Požádat centrálu o párování“, nebo na centrále u projektu tlačítkem „Spárovat tento prohlížeč“. Druhý dashboard zobrazí žádost. Pokud je lokální dashboard zavřený, běžící Windows klient s ikonou v oznamovací oblasti upozorní na novou žádost při synchronizaci. Centrála vyžaduje otevřenou přihlášenou stránku. Při více přihlášených operátorech reaguj jen v zamýšleném prohlížeči.
+
+   Na druhé straně zvol „Zobrazit ověřovací kód“. Porovnej všechny tři skupiny znaků na obou zařízeních. Pokud žádost nepoznáváš nebo se kódy liší, zamítni ji. Při shodě potvrď nejprve v prohlížeči, pak lokálně vyber práva a potvrď. Nový výběr nahradí práva tohoto klíče. Žádost platí pět minut a zaniká restartem centrály. Zavření dialogu není souhlas. Když po místním potvrzení nedorazí potvrzení prohlížeči, práva už mohou být zapsaná. Zopakuj párování nebo je odeber podle bodu 5.
+
+   Ruční alternativa. Na HTTPS dashboardu vyber projekt a rozbal Ruční párování přes příkazovou řádku. Vytvoř klíč. Ověř původ a veřejný klíč. V checkoutu spusť zobrazený příkaz agenthub sync pair UUID VEŘEJNÝ_KLÍČ APPROVE REJECT ANSWER. Omez akce dle potřeby. RESUBMIT lze povolit výslovně. Příkaz nahrazuje práva jen daného klíče. Výstupem je veřejný klíč stroje. Ověř jej nezávislou cestou a vlož do formuláře prohlížeče. Soukromé klíče nikam nepřenášej. Každý profil prohlížeče nebo telefon spáruj zvlášť. Vyžaduje WebCrypto Ed25519 a IndexedDB.
 4. Přezkoumej aktuální revizi, podklady a zvolenou akci. Zamítnutí vyžaduje komentář. Další krok určuje projekt. Odpověď může obnovit běh včetně volání modelů. Po druhém potvrzení čeká podpis ve frontě až pět minut platnosti. Provedení potvrzuje až stejný identifikátor ve zdrojové historii. Při chybě nebo vypršení ověř stav na zdroji. Neopakuj odeslání naslepo.
 5. Pro odvolání spusť agenthub sync unpair UUID VEŘEJNÝ_KLÍČ. Odeber oprávnění i v Operators, pokud už uživatel nemá rozhodovat. Odhlášení z Google nemaže klíče v prohlížeči. Na sdíleném zařízení nepáruj trvalý profil.
 
