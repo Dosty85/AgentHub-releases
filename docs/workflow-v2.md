@@ -47,7 +47,7 @@ Pro CLI použij `agenthub human ID` pro výpis běhu včetně Actions, LastOutpu
   on: {PASS: accept, FAIL: repair}
 ```
 
-V config.yaml nebo config.local.yaml definuj profil s runtime codex nebo claude, model a effort. Povol odpovídajícího poskytovatele openai nebo anthropic v providers. Vedle globálního nastavení lze použít workflows.<id>.profiles a workflows.<id>.providers. Změněný nebo zakázaný profil se za běhu nepoužije. Agent umí ASK přes trvalé otázky. Před placeným podáním vyžádej výslovný souhlas. Příkaz demo je vyhrazen pro v1.
+V config.yaml nebo config.local.yaml definuj profil s runtime codex nebo claude, model a effort. Povol odpovídajícího poskytovatele openai nebo anthropic v providers. Vedle globálního nastavení lze použít workflows.<id>.profiles a workflows.<id>.providers. Změněný nebo zakázaný profil se za běhu nepoužije. Agent umí ASK přes trvalé otázky. Před placeným podáním vyžádej výslovný souhlas.
 
 ### Kontrakt a provozní meze
 

@@ -1,8 +1,8 @@
-# AgentHub · v0.9.0-alpha
+# AgentHub · v0.10.0-alpha
 
 Lokální služba pro řízení projektových workflow. Jedna instalace obslouží několik checkoutů. Graf, skripty, instrukce agentů a schémata patří do repozitáře konkrétního projektu. AgentHub řídí frontu, kontroluje přechody, ukládá výsledky do SQLite a poskytuje dashboard, CLI a MCP.
 
-[Stáhnout pro Windows x64](https://github.com/Dosty85/AgentHub-releases/releases/download/v0.9.0-alpha/AgentHub-v0.9.0-alpha-windows-amd64.zip). [Veřejná vydání](https://github.com/Dosty85/AgentHub-releases/releases) · [Automatizace](docs/automation.md)
+[Stáhnout pro Windows x64](https://github.com/Dosty85/AgentHub-releases/releases/download/v0.10.0-alpha/AgentHub-v0.10.0-alpha-windows-amd64.zip). [Veřejná vydání](https://github.com/Dosty85/AgentHub-releases/releases) · [Automatizace](docs/automation.md)
 
 ## Aktualizace pro Claude a Codex
 

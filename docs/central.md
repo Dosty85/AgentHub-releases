@@ -1,4 +1,4 @@
-# Centrální dashboard v0.9.0-alpha
+# Centrální dashboard v0.10.0-alpha
 
 Přehled Úkoly seskupuje běhy podle pracovního prostoru a ID řetězce. Pro plný detail zapni Details a zkontroluj povolené kategorie dat. Nový pohled respektuje omezení exportu. Přenos dál používá číslované snímky přes HTTP(S).
 
@@ -91,3 +91,10 @@ Inspect čte na stdin klíč čtenáře. Ověř obsah, povolené akce a digest. 
 ## Záloha a obnova
 
 Jako root spusť `sh backup.sh`. Krátce zastaví kontejner a uloží databázi i klíče do backups. Archiv obsahuje přístupové údaje. Uchovávej šifrovanou kopii mimo server. Při obnově ověř z adresáře nasazení `sha256sum -c backups/NAZEV.tgz.sha256`, zastav službu, přesuň původní state stranou, vytvoř prázdný state jako při instalaci a rozbal ověřený archiv příkazem `tar -xzf backups/NAZEV.tgz`. Zkontroluj vlastníka 10001, spusť službu, ověř health a znovu prověř oprávnění obnovená ze zálohy.
+
+
+## Spojení od 0.10
+
+Zdroj s povolenými Decisions otevírá odchozí WebSocket na /v1/wake pomocí vlastního klíče streamu. Zpráva `check` jen urychlí běžnou synchronizaci. Všechny podpisy, oprávnění a aktuálnost rozhodnutí ověřuje klient i po upozornění. Bez WebSocketu pokračuje pravidelná kontrola po deseti sekundách. Po výpadku klient nabídne aktuální číslovaný snímek, nikoli každou přechodnou podobu přehledu. Historie a přílohy respektují nastavené limity a rozsah exportu.
+
+Při párování lze ke stávajícím oprávněním přidat CANCEL. Oprávnění neuděluj automaticky při aktualizaci. Zrušení čekající linky ruší i další čekající články řetězce. Nezávislé úkoly se závislostí after zůstávají zablokované a lze je samostatně zrušit.

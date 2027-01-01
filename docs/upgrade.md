@@ -1,3 +1,11 @@
+# Přechod z 0.9.0 na v0.10.0-alpha
+
+Nejprve aktualizuj centrálu. Před výměnou klienta ověř, že neběží práce. Zachovej stávající profil, klíče, workspace a databázi schématu 70. Automatická aktualizace používá původní podpis. Při ručním přechodu zastav klienta včetně MCP, zazálohuj profil, ověř SHA-256 balíčku a vyměň binárku. Při zamčeném EXE zavři staré klienty MCP a opakuj aktualizaci. Ověř version, doctor, validate, připojení a detail úkolu.
+
+Projekty nemusíš měnit. Souběh kroků různých linek zapínej jen po prověření izolace výstupů podle [automatizace](automation.md). Nové oprávnění CANCEL vyžaduje samostatné rozhodnutí vlastníka. Nepovoluj ho při běžné aktualizaci. Nové ověření výsledků a návrat databáze platí až pro operace provedené novým klientem.
+
+Pro návrat zastav služby a obnov předchozí binárky i zálohy dat a konfigurace. Vrať případná pole concurrent v projektu. Před spuštěním prověř již provedené externí operace, protože v záloze nebudou novější běhy.
+
 # Přechod z 0.8.1 na v0.9.0-alpha
 
 1. Nech doběhnout práci, zastav služby a zálohuj binárky, konfiguraci a celé datové adresáře včetně SQLite na centrále i klientech. Ponech stávající profil a schéma 70.

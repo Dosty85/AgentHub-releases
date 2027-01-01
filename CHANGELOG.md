@@ -1,3 +1,11 @@
+## v0.10.0-alpha
+
+- Volitelný souběh nezávislých skriptových kroků několika linek ve stejném checkoutu. Závislosti a výlučné prostředky mají přednost.
+- Zrušení čekajících úkolů a otázek. Pro vzdálené rušení je třeba výslovné oprávnění CANCEL.
+- Odchozí WebSocket pro upozornění na rozhodnutí. Při výpadku pokračuje pravidelná synchronizace.
+- Ověřená obnova výsledku po selhání zápisu, bezpečnější výměna klienta a dokončení rozpracovaného návratu databáze při startu.
+- Plánovač vybírá frontu a její závislosti. Lokální dashboard znovu využívá nezměněné dokončené detaily.
+
 ## v0.9.0-alpha
 
 - Společný přehled úkolů lokálně i na centrále, průběh paralelních skriptů, zvýraznění čekání a samostatné karty linek se společnou historií.

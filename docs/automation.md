@@ -60,3 +60,14 @@ Použij pouze pro samostatnou dosud nezahájenou práci. Zastav oba agenty, ově
 První příkaz na zdroji zruší původní běh s vazbou na cíl. Podepsaný soubor přenes soukromým kanálem. Druhý příkaz spusť v cílovém projektu s cestou k místnímu zadání. Zkontroluj místní skripty a oprávnění. Opakovaný import stejného předání nesmí vytvořit další běh. Při obnově staré databáze ověř, že nepoběží současně původní i předaná práce.
 
 Vzdálené odpovědi a oprávnění popisuje [návod k centrále](central.md).
+
+
+## Souběh linek ve stejném checkoutu
+
+Od 0.10 může krok typu script nebo parallel nastavit `concurrent: true`. Současně poběží pouze kroky, které to povolují všechny a nezávisí na sobě. Nastavení se hodí pro nezávislé čtení a kontroly. Skripty smějí zapisovat jen do svých oddělených pracovních adresářů. Jde o příslib autora, systém zápis do projektu technicky nezakazuje. Ponech výchozí výlučný režim pro práci měnící checkout. Pro sdílený nástroj uveď shodné `resource` napříč projekty. Závislosti after a předání výstupu v chain mají přednost. Celkový souběh omezuje počet workerů.
+
+Souběh povol v lokálním config.yaml nastavením `runner.max_parallel_jobs` na 2 až 4 (výchozí 1).
+
+## Ukončení práce
+
+V detailu aktuálního kroku lze zrušit čekající úkol včetně otevřené otázky nebo úkol ve frontě. CLI používá `agenthub human ID STEP REVISION ATTEMPT CANCEL`. Zrušení uzavře i navazující linky řetězce a uchová historii. Běžící externí operaci tím nelze přerušit. Vzdálené zrušení vyžaduje Decisions a explicitní CANCEL v seznamu práv při párování prohlížeče. Při novém párování uveď i všechna původní požadovaná oprávnění.
