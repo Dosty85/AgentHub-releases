@@ -1,3 +1,9 @@
+# AgentHub · [v0.21.0-alpha · pilot](https://github.com/Dosty85/AgentHub-releases/releases/tag/v0.21.0-alpha)
+
+[Windows x64](https://github.com/Dosty85/AgentHub-releases/releases/download/v0.21.0-alpha/AgentHub-v0.21.0-alpha-windows-amd64.zip) · [Přechod z pilotu 0.20](PILOT.md)
+
+**Pozor** – pilot vyžaduje samostatný profil. Z verze 0.11 nepřecházej na místě. Níže je dokumentace starší řady.
+
 # AgentHub · v0.11.2-alpha
 
 Lokální služba pro řízení projektových workflow. Jedna instalace obslouží několik checkoutů. Graf, skripty, instrukce agentů a schémata patří do repozitáře konkrétního projektu. AgentHub řídí frontu, kontroluje přechody, ukládá výsledky do SQLite a poskytuje dashboard, CLI a MCP.
