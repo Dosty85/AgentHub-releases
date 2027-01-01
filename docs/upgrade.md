@@ -1,3 +1,7 @@
+# Přechod z 0.10.1 na v0.10.2-alpha
+
+Centrála dovoluje čtení SQLite při záloze za běhu. Druhé spuštění hlídá agenthub.lock ve složce state. Postup instalace volitelného časovače je v docs/central.md. Před výměnou zazálohuj state, po restartu ověř /healthz (204) a první zálohu. Pro návrat vypni časovač, zastav službu a vrať minulou binárku. Formát dat, klíče a projektové procesy se nemění.
+
 # Přechod z 0.10.0 na v0.10.1-alpha
 
 Schéma 70, profil, registrace, schválení skriptů a rozsah exportu se nemění. Nejdříve vyměň centrálu. Ve Windows použij podepsanou aktualizaci. Na Linuxu nebo macOS viz [instalace CLI](unix.md). Před výměnou zazálohuj profil, po ní ověř version, doctor pro konkrétní zadání a validate. Při chybě vrať předchozí binárku a původní konfiguraci. Neopakuj už provedené externí operace.

@@ -1,4 +1,4 @@
-# Centrální dashboard v0.10.1-alpha
+# Centrální dashboard v0.10.2-alpha
 
 Přehled Úkoly seskupuje běhy podle pracovního prostoru a ID řetězce. Pro plný detail zapni Details a zkontroluj povolené kategorie dat. Nový pohled respektuje omezení exportu. Přenos dál používá číslované snímky přes HTTP(S).
 
@@ -98,3 +98,9 @@ Jako root spusť `sh backup.sh`. Krátce zastaví kontejner a uloží databázi 
 Zdroj s povolenými Decisions otevírá odchozí WebSocket na /v1/wake pomocí vlastního klíče streamu. Zpráva `check` jen urychlí běžnou synchronizaci. Všechny podpisy, oprávnění a aktuálnost rozhodnutí ověřuje klient i po upozornění. Bez WebSocketu pokračuje pravidelná kontrola po deseti sekundách. Po výpadku klient nabídne aktuální číslovaný snímek, nikoli každou přechodnou podobu přehledu. Historie a přílohy respektují nastavené limity a rozsah exportu.
 
 Při párování lze ke stávajícím oprávněním přidat CANCEL. Oprávnění neuděluj automaticky při aktualizaci. Zrušení čekající linky ruší i další čekající články řetězce. Nezávislé úkoly se závislostí after zůstávají zablokované a lze je samostatně zrušit.
+
+## Denní zálohy za běhu
+
+Na Linuxu se systemd a Pythonem 3.11+ umísti snapshot.py do /opt/agenthub-central vedle state a backups. Ověř, že skript i nadřazený adresář může měnit jen správce. Nainstaluj agenthub-snapshot.service a agenthub-snapshot.timer do /etc/systemd/system jako root. Po systemctl daemon-reload spusť systemctl start agenthub-snapshot.service a až po úspěchu systemctl enable --now agenthub-snapshot.timer.
+
+Ve 03:20 UTC vzniká v backups/daily ověřený archiv databáze a central.key. Zůstává posledních 14 záloh. Uchovávej je jen pro správce, obsahují přístupové údaje. Jde o místní zálohu na stejném disku. Při změně klíčů pozastav časovač a vyčkej dokončení služby. Před obnovou ve složce daily ověř sha256sum -c daily-ČAS.tgz.sha256, zastav centrálu, odlož celé původní state a obnov state/central.db a state/central.key z téhož archivu s vlastníkem 10001:10001 a právy 0600. Před spuštěním prověř platnost oprávnění ve starém klíči.

@@ -1,3 +1,7 @@
+## v0.10.2-alpha
+
+Centrála dovoluje čtení SQLite při záloze za běhu. Druhé spuštění hlídá agenthub.lock ve složce state. Postup instalace volitelného časovače je v docs/central.md. Před výměnou zazálohuj state, po restartu ověř /healthz (204) a první zálohu. Pro návrat vypni časovač, zastav službu a vrať minulou binárku. Formát dat, klíče a projektové procesy se nemění.
+
 ## v0.10.1-alpha
 
 - CLI pro Linux a macOS, kontrola soukromých oprávnění profilu, řízené zastavení služby a výběr python3 na Unixu.
