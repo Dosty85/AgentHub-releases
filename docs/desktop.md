@@ -10,7 +10,7 @@ Při změně formátu použij [postup pro nový profil](upgrade.md). Průvodce u
 
 ## Ovládání
 
-Levý klik otevře čtecí dashboard. Pravý klik nabídne otázky s právem odpovědět, projekty, pozastavení nových úloh, restart, konfiguraci, data, logy, přihlášení, aktualizace a ukončení. Ikona H může být mezi skrytými ikonami Windows. Oranžová označuje čekání, červená chybu, modrá práci, fialová čekající aktualizaci. Pro schválení nadále používej výslovné `dashboard --decide`.
+Levý klik otevře dashboard s možností párovat prohlížeče. Práva k rozhodování nad úkoly zůstávají oddělená. Nová žádost se zobrazí nahoře. Přes Zobrazit žádost přejdi k detailu a žádost zamítni nebo porovnej kód a vyber práva. Pravý klik nabídne otázky s právem odpovědět, projekty, pozastavení nových úloh, restart, konfiguraci, data, logy, přihlášení, aktualizace a ukončení. Ikona H může být mezi skrytými ikonami Windows. Oranžová označuje čekání, červená chybu, modrá práci, fialová čekající aktualizaci. Pro schválení nadále používej výslovné `dashboard --decide`.
 
 ```powershell
 .\AgentHub.exe --portable

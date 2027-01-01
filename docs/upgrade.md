@@ -1,3 +1,9 @@
+# Přechod z 0.11.0 na v0.11.1-alpha
+
+Lokální dashboard zobrazuje příchozí žádosti nahoře a nabídka u hodin otevře přímo správu párování. Žádost lze v detailu zamítnout nebo po ověření kódu povolit. Oprávnění pro párování je oddělené od schvalování úkolů.
+
+Aktualizuj klienta se zachováním profilu. Starou kartu zavři a otevři novou z aplikace nebo přes agenthub dashboard. Samotné obnovení původní čtecí karty oprávnění nepřidá. Na centrále vytvoř novou žádost a ověř, že se zobrazila na lokálním počítači. Projektové soubory ani klíče se nemění. Pro návrat zastav klienta a vrať binárku 0.11.0. Přidělená práva lze odebrat přes sync unpair.
+
 # Přechod z 0.10.2 na v0.11.0-alpha
 
 Párování lze zahájit z centrály i z nabídky Párování a schvalování na počítači. Obě strany musí potvrdit shodný kód do pěti minut. Viz docs/central.md. Šipky v přehledu mají proměnlivou šířku, dokončené a budoucí paralelní kroky zobrazují pouze názvy.
